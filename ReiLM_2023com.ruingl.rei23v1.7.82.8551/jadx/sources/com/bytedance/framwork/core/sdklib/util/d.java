@@ -1,0 +1,61 @@
+package com.bytedance.framwork.core.sdklib.util;
+
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+
+/* compiled from: ListUtils.java */
+/* loaded from: classes.dex */
+public class d {
+
+    /* compiled from: ListUtils.java */
+    /* loaded from: classes.dex */
+    public interface a<A, B> {
+        boolean equals(A a2, B b2);
+    }
+
+    public static boolean isEmpty(List<?> list) {
+        return list == null || list.size() == 0;
+    }
+
+    public static String[] toArray(Set<String> set) {
+        String[] strArr = new String[set.size()];
+        Iterator<String> it = set.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            strArr[i] = it.next();
+            i++;
+        }
+        return strArr;
+    }
+
+    public static String listToString(Collection collection, String str) {
+        if (collection == null) {
+            return null;
+        }
+        StringBuilder sb = new StringBuilder();
+        boolean z = true;
+        for (Object obj : collection) {
+            if (z) {
+                z = false;
+            } else {
+                sb.append(str);
+            }
+            sb.append(String.valueOf(obj));
+        }
+        return sb.toString();
+    }
+
+    public static <L, O> boolean removeAll(Collection<L> collection, O o, a<? super L, O> aVar) {
+        Iterator<L> it = collection.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            if (aVar.equals(it.next(), o)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+}

@@ -1,0 +1,27 @@
+package com.bytedance.framwork.core.sdkmonitor;
+
+import org.json.JSONObject;
+
+/* compiled from: ApiData.java */
+/* loaded from: classes.dex */
+public class a {
+    public String apiType;
+    public long duration;
+    public JSONObject extJson;
+    public String sendIp;
+    public long sendTime;
+    public String sendUrl;
+    public int status;
+    public String traceCode;
+
+    public a(String str, long j, long j2, String str2, String str3, String str4, int i, JSONObject jSONObject) {
+        this.apiType = str;
+        this.duration = j;
+        this.sendTime = j2;
+        this.sendUrl = str2;
+        this.sendIp = str3;
+        this.traceCode = str4;
+        this.status = i;
+        this.extJson = jSONObject;
+    }
+}

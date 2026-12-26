@@ -1,0 +1,26 @@
+package io.agora.rtc.utils;
+
+import android.content.Context;
+import android.view.WindowManager;
+
+/* loaded from: classes3.dex */
+public class AgoraUtils {
+    public static int getFrameOrientation(int i, int i2, boolean z, boolean z2) {
+        if (z) {
+            int i3 = (i2 + i) % 360;
+            return z2 ? (360 - i3) % 360 : i3;
+        }
+        return ((i2 - i) + 360) % 360;
+    }
+
+    public static int getDisplayRotation(Context context) {
+        int rotation = ((WindowManager) context.getSystemService("window")).getDefaultDisplay().getRotation();
+        if (rotation == 1) {
+            return 90;
+        }
+        if (rotation != 2) {
+            return rotation != 3 ? 0 : 270;
+        }
+        return 180;
+    }
+}

@@ -1,0 +1,15 @@
+package com.google.android.gms.games;
+
+import android.content.Context;
+import com.google.android.gms.internal.games_v2.zzbr;
+
+/* compiled from: com.google.android.gms:play-services-games-v2@@17.0.0 */
+/* loaded from: classes2.dex */
+public final class PlayGamesSdk {
+    private PlayGamesSdk() {
+    }
+
+    public static void initialize(Context context) {
+        zzbr.zzc(context);
+    }
+}

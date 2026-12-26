@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:paddingTop="5dp"
+    android:paddingBottom="5dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <net.aihelp.ui.widget.AIHelpRoundImageView
+        android:id="@+id/aihelp_iv_portrait"
+        android:layout_width="39dp"
+        android:layout_height="39dp"
+        android:layout_marginLeft="10dp"
+        android:layout_marginStart="10dp"
+        app:aihelp_round_image_view_circle="true"
+        app:srcCompat="@drawable/aihelp_svg_portrait_admin"/>
+    <LinearLayout
+        android:gravity="start"
+        android:orientation="vertical"
+        android:id="@+id/aihelp_admin_place_holder_layout"
+        android:focusable="true"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:layout_marginStart="10dp">
+        <androidx.appcompat.widget.AppCompatTextView
+            android:textSize="12sp"
+            android:id="@+id/aihelp_tv_nickname"
+            android:visibility="visible"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="5dp"/>
+        <net.aihelp.ui.widget.AIHelpLoadingImageView
+            android:id="@+id/aihelp_iv_holder"
+            android:layout_width="120dp"
+            android:layout_height="150dp"/>
+    </LinearLayout>
+    <View
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"/>
+</LinearLayout>

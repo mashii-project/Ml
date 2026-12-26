@@ -1,0 +1,5 @@
+version=3.14.2.7
+region=i18n
+optionalModules=crash,webview
+useUnityGsdk=false
+componentSpec={"crash":{"version":"","modules":"","abilities":"CrashIsolate"},"webview":{"version":"3.14.2.6","modules":"","abilities":"WebViewIsolate"}}

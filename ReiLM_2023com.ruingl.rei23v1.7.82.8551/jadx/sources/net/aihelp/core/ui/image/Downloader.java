@@ -1,0 +1,11 @@
+package net.aihelp.core.ui.image;
+
+import java.io.IOException;
+import okhttp3.Response;
+
+/* loaded from: classes3.dex */
+public interface Downloader {
+    Response load(okhttp3.Request request) throws IOException;
+
+    void shutdown();
+}

@@ -1,0 +1,118 @@
+[
+  {
+    "key": "__gsdk_manifest_component__webview__impl__isolate",
+    "value": "name=isolate\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__webview_isolate__impl__i18n__release\\nversion=3.6.29\\nregion=i18n\\npluginVersion=12.4\\ncomponent=webview"
+  },
+  {
+    "key": "__gsdk_manifest_library__glog_lib",
+    "value": "name=glog_lib\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__library__glog_lib__i18n__release\\nversion=1.0.4\\nregion=i18n\\npluginVersion=12.4-rc2"
+  },
+  {
+    "key": "__gsdk_manifest_component__crash__impl__isolate",
+    "value": "name=isolate\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__crash_isolate__impl__i18n__release\\nversion=4.8.28\\nregion=i18n\\npluginVersion=12.4\\ncomponent=crash"
+  },
+  {
+    "key": "__gsdk_manifest_library__screenrecord_sr",
+    "value": "name=screenrecord_sr\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__library__screenrecord_sr__common__release\\nversion=2.1.31427-rc9\\nregion=cn\\npluginVersion=12.4"
+  },
+  {
+    "key": "__gsdk_manifest_component__crash__impl__sdkmonitor",
+    "value": "name=sdkmonitor\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__crash_sdkmonitor__impl__i18n__release\\nversion=4.8.15\\nregion=i18n\\npluginVersion=12.4\\ncomponent=crash"
+  },
+  {
+    "key": "__gsdk_manifest_component__crash__api__isolate",
+    "value": "name=isolate\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__crash_isolate__api__i18n__release\\nversion=4.0.12\\nregion=i18n\\npluginVersion=12.4\\ncomponent=crash"
+  },
+  {
+    "key": "__gsdk_manifest_library__api_monitor",
+    "value": "name=api_monitor\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__library__api_monitor__common__release\\nversion=1.0.4\\nregion=cn\\npluginVersion=12.2-rc6"
+  },
+  {
+    "key": "__gsdk_manifest_library__boot_manager",
+    "value": "name=boot_manager\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__library__boot_manager__common__release\\nversion=1.0.13\\nregion=i18n\\npluginVersion=12.2-rc7"
+  },
+  {
+    "key": "__gsdk_manifest_library__module_manager",
+    "value": "name=module_manager\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__library__module_manager__common__release\\nversion=2.0.7\\nregion=common\\npluginVersion=12.0-rc13"
+  },
+  {
+    "key": "__gsdk_manifest_library__api_common",
+    "value": "name=api_common\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__library__api_common__common__release\\nversion=1.2.1\\nregion=cn\\npluginVersion=12.2-rc6"
+  },
+  {
+    "key": "__gsdk_manifest_library__glog_api",
+    "value": "name=glog_api\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__library__glog_api__common__release\\nversion=1.0.1\\nregion=common\\npluginVersion=12.1-rc3"
+  },
+  {
+    "key": "__gsdk_manifest_library__boot_manager_api",
+    "value": "name=boot_manager_api\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__library__boot_manager_api__common__release\\nversion=1.0.4\\nregion=i18n\\npluginVersion=12.2-rc7"
+  },
+  {
+    "key": "__gsdk_manifest_component__screenrecord__impl__simple",
+    "value": "name=simple\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__screenrecord_simple__impl__i18n__release\\nversion=7.2.41\\nregion=i18n\\npluginVersion=12.4\\ncomponent=screenrecord"
+  },
+  {
+    "key": "__gsdk_manifest_component__screenrecord__impl__record",
+    "value": "name=record\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__screenrecord_record__impl__i18n__release\\nversion=7.3.3\\nregion=i18n\\npluginVersion=12.4\\ncomponent=screenrecord"
+  },
+  {
+    "key": "__gsdk_manifest_component__screenrecord__impl__process",
+    "value": "name=process\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__screenrecord_process__impl__i18n__release\\nversion=7.2.42\\nregion=i18n\\npluginVersion=12.4\\ncomponent=screenrecord"
+  },
+  {
+    "key": "__gsdk_manifest_component__screenrecord__impl__watermark",
+    "value": "name=watermark\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__screenrecord_watermark__impl__i18n__release\\nversion=1.1.1\\nregion=i18n\\npluginVersion=12.4\\ncomponent=screenrecord"
+  },
+  {
+    "key": "__gsdk_manifest_component__screenrecord__impl__local",
+    "value": "name=local\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__screenrecord_local__impl__i18n__release\\nversion=7.2.39\\nregion=i18n\\npluginVersion=12.4\\ncomponent=screenrecord"
+  },
+  {
+    "key": "__gsdk_manifest_component__screenrecord__api__DEFAULT",
+    "value": "name=DEFAULT\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__screenrecord__api__i18n__release\\nversion=39.0.0\\nregion=i18n\\npluginVersion=12.4\\ncomponent=screenrecord"
+  },
+  {
+    "key": "__gsdk_manifest_component__screenrecord__impl__cloud",
+    "value": "name=cloud\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__screenrecord_cloud__impl__i18n__release\\nversion=7.2.38\\nregion=i18n\\npluginVersion=12.4\\ncomponent=screenrecord"
+  },
+  {
+    "key": "__gsdk_manifest_component__screenrecord__api__cloud",
+    "value": "name=cloud\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__screenrecord_cloud__api__i18n__release\\nversion=23.0.1\\nregion=i18n\\npluginVersion=12.4\\ncomponent=screenrecord"
+  },
+  {
+    "key": "__gsdk_manifest_component__share__api__DEFAULT",
+    "value": "name=DEFAULT\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__share__api__i18n__release\\nversion=5.2.0\\nregion=i18n\\npluginVersion=12.4\\ncomponent=share"
+  },
+  {
+    "key": "__gsdk_manifest_library__screenrecord_base",
+    "value": "name=screenrecord_base\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__library__screenrecord_base__i18n__release\\nversion=24.2.31427-rc9\\nregion=i18n\\npluginVersion=12.4"
+  },
+  {
+    "key": "__gsdk_manifest_component__screenrecord__impl__indie",
+    "value": "name=indie\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__screenrecord_indie__impl__i18n__release\\nversion=7.2.42\\nregion=i18n\\npluginVersion=12.4\\ncomponent=screenrecord"
+  },
+  {
+    "key": "__gsdk_manifest_component__screenrecord__impl__indiemonitor",
+    "value": "name=indiemonitor\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__screenrecord_indiemonitor__impl__i18n__release\\nversion=7.2.34\\nregion=i18n\\npluginVersion=12.4\\ncomponent=screenrecord"
+  },
+  {
+    "key": "__gsdk_manifest_component__screenrecord__api__indie",
+    "value": "name=indie\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__screenrecord_indie__api__i18n__release\\nversion=20.1.4\\nregion=i18n\\npluginVersion=12.4\\ncomponent=screenrecord"
+  },
+  {
+    "key": "__gsdk_manifest_component__screenrecord__impl__indiedid",
+    "value": "name=indiedid\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__screenrecord_indiedid__impl__i18n__release\\nversion=7.2.38\\nregion=i18n\\npluginVersion=12.4\\ncomponent=screenrecord"
+  },
+  {
+    "key": "__gsdk_manifest_library__screenrecord_common",
+    "value": "name=screenrecord_common\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__library__screenrecord_common__common__release\\nversion=5.1.31427-rc9\\nregion=cn\\npluginVersion=12.4"
+  },
+  {
+    "key": "__gsdk_manifest_component__voice__impl__isolate",
+    "value": "name=isolate\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__voice_isolate__impl__i18n__release\\nversion=1.0.5\\nregion=i18n\\npluginVersion=12.4\\ncomponent=voice"
+  },
+  {
+    "key": "__gsdk_manifest_component__voice__api__isolate",
+    "value": "name=isolate\\ngroup=com.bytedance.ttgame\\nartifact=gsdk__module__voice_isolate__api__i18n__release\\nversion=2.3.5\\nregion=i18n\\npluginVersion=12.4\\ncomponent=voice"
+  }
+]

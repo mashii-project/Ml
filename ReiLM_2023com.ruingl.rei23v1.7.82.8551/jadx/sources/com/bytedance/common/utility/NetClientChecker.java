@@ -1,0 +1,8 @@
+package com.bytedance.common.utility;
+
+/* loaded from: classes.dex */
+public class NetClientChecker {
+    public static boolean isNetworkClientSet() {
+        return !(k.getDefault() instanceof DummyNetworkClient);
+    }
+}

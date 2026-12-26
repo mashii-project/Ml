@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_settings">Settings</string>
+    <string name="aweme_loading">Memuat...</string>
+    <string name="aweme_open_error_tips_cancel">Batal</string>
+    <string name="aweme_open_network_error_confirm">OK</string>
+    <string name="aweme_open_network_error_tips">Kesalahan jaringan. Harap coba lagi.</string>
+    <string name="aweme_open_network_error_title">Otorisasi gagal</string>
+    <string name="aweme_open_ssl_cancel">Batal</string>
+    <string name="aweme_open_ssl_continue">Lanjutkan?</string>
+    <string name="aweme_open_ssl_error">Kesalahan sertifikat</string>
+    <string name="aweme_open_ssl_expired">Sertifikat kedaluwarsa</string>
+    <string name="aweme_open_ssl_mismatched">Ketidakcocokan nama sertifikat</string>
+    <string name="aweme_open_ssl_notyetvalid">Sertifikat belum valid</string>
+    <string name="aweme_open_ssl_ok">OK</string>
+    <string name="aweme_open_ssl_untrusted">Sertifikat tidak tepercaya</string>
+    <string name="aweme_open_ssl_warning">Peringatan</string>
+    <string name="loading">Tidak ada Mobile Data yang digunakan selama Loading</string>
+    <string name="loading_up">Kemungkinan akan memakan waktu cukup lama untuk mengekstrak Resource ketika Startup pertama kali.</string>
+    <string name="loading_up2">Setelah itu, kecepatan Startup akan meningkat sebesar 160%.</string>
+    <string name="percent">40%</string>
+    <string name="resource_unpack_finished_push">Ekstrak Resource selesai. Login ke dalam Game sekarang!&gt;&gt;&gt;</string>
+</resources>

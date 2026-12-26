@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.AppCompatEditText xmlns:android="http://schemas.android.com/apk/res/android"
+    android:textSize="15sp"
+    android:gravity="start"
+    android:id="@+id/aihelp_et_feedback_input"
+    android:background="@null"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="120dp"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"/>

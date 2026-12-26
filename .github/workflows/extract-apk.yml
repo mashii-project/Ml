@@ -9,15 +9,15 @@ on:
         required: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   extract:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Download APK dari release
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p work/in
           gh release download "${{ inputs.release_tag }}" --repo "${{ github.repository }}" --pattern "*.apk" --dir work/in
@@ -30,7 +30,7 @@ jobs:
 
       - name: Install tools (apktool, jadx)
         run: |
-          sudo apt-get update && sudo apt-get install -y unzip apktool
+          sudo apt-get update && sudo apt-get install -y unzip zip rsync apktool
           curl -sL https://github.com/skylot/jadx/releases/download/v1.5.0/jadx-1.5.0.zip -o jadx.zip
           unzip -q jadx.zip -d jadx
           echo "$PWD/jadx/bin" >> $GITHUB_PATH
@@ -77,8 +77,32 @@ jobs:
             } > "$r"
           done
 
-      - name: Upload hasil
-        uses: actions/upload-artifact@v4
-        with:
-          name: apk-extract
-          path: work/out
+      - name: Push hasil teks ke branch extracted
+        run: |
+          mkdir -p pub
+          for d in work/out/*/; do
+            n=$(basename "$d")
+            mkdir -p "pub/$n"
+            cp "$d/REPORT.md" "pub/$n/"
+            rsync -a --exclude 'smali*' --exclude 'unknown' "$d/apktool/" "pub/$n/apktool/"
+            rsync -a "$d/jadx/" "pub/$n/jadx/"
+            find "$d/raw/lib" -name '*.so' 2>/dev/null | sed "s|$d/raw/||" > "pub/$n/native-libs.txt"
+          done
+          cd pub
+          git init -q -b extracted
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Extraction result"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git push -f origin extracted
+
+      - name: Upload zip lengkap ke release
+        run: |
+          cd work/out
+          for d in */; do
+            n="${d%/}"
+            zip -qr "../$n-extracted.zip" "$n"
+          done
+          cd ..
+          gh release upload "${{ inputs.release_tag }}" ./*-extracted.zip --repo "${{ github.repository }}" --clobber

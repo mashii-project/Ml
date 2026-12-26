@@ -19,6 +19,10 @@ on:
         description: "IP lama di APK"
         default: "187.52.116.90"
         required: true
+      app_name:
+        description: "Nama aplikasi"
+        default: "Mobile Legend 2023"
+        required: true
 
 permissions:
   contents: write
@@ -33,9 +37,13 @@ jobs:
       SERVER_IP: ${{ inputs.server_ip }}
       HTTP_PORT: ${{ inputs.http_port }}
       OLD_IP: ${{ inputs.old_ip }}
+      APP_NAME: ${{ inputs.app_name }}
+      RUN_NUMBER: ${{ github.run_number }}
     steps:
       - name: Bersihkan disk
         run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android/ndk || true
+
+      - uses: actions/checkout@v4
 
       - name: Unduh APK asli dari release
         run: |
@@ -84,6 +92,57 @@ jobs:
           sys.exit(0 if n else 1)
           PY
 
+      - name: Ganti nama aplikasi
+        run: |
+          python3 - <<'PY'
+          import os,glob,re,sys
+          new=os.environ['APP_NAME'];old='ReiLM: 2023';n=0
+          for p in ['work/src/AndroidManifest.xml']+glob.glob('work/src/res/values*/*.xml'):
+              s=open(p,encoding='utf-8').read();t=s.replace(old,new)
+              t=re.sub(r'(<string name="app_name"[^>]*>)[^<]*(</string>)',lambda m:m.group(1)+new+m.group(2),t)
+              if t!=s:
+                  open(p,'w',encoding='utf-8').write(t);n+=1;print('nama diganti di',p)
+          sys.exit(0 if n else 1)
+          PY
+          grep -o 'android:label="[^"]*"' work/src/AndroidManifest.xml | sort | uniq -c
+
+      - name: Ganti ikon dari icon.jpeg
+        run: |
+          pip install pillow
+          python3 - <<'PY'
+          import glob,os
+          from PIL import Image,ImageDraw
+          src=Image.open('icon.jpeg').convert('RGBA')
+          w,h=src.size;s=min(w,h);l=(w-s)//2;t=(h-s)//2
+          sq=src.crop((l,t,l+s,t+s))
+          sizes={'mipmap-ldpi':36,'mipmap-mdpi':48,'mipmap-hdpi':72,'mipmap-xhdpi':96,'mipmap-xxhdpi':144,'mipmap-xxxhdpi':192,'mipmap':192}
+          res='work/src/res'
+          for d in glob.glob(res+'/mipmap*'):
+              for f in glob.glob(d+'/app_icon*'):
+                  os.remove(f)
+          for d,px in sizes.items():
+              os.makedirs('%s/%s'%(res,d),exist_ok=True)
+              im=sq.resize((px,px),Image.LANCZOS)
+              im.save('%s/%s/app_icon.png'%(res,d))
+              mask=Image.new('L',(px*4,px*4),0)
+              ImageDraw.Draw(mask).ellipse((0,0,px*4-1,px*4-1),fill=255)
+              mask=mask.resize((px,px),Image.LANCZOS)
+              r=im.copy();r.putalpha(mask);r.save('%s/%s/app_icon_round.png'%(res,d))
+          print('ikon dibuat dari icon.jpeg',w,h)
+          PY
+          ls work/src/res/mipmap*
+
+      - name: Naikkan versionCode agar bisa menimpa
+        run: |
+          python3 - <<'PY'
+          import re,os
+          p='work/src/apktool.yml';s=open(p).read()
+          m=re.search(r"versionCode: '?(\d+)'?",s)
+          old=int(m.group(1));new=old+int(os.environ['RUN_NUMBER'])
+          open(p,'w').write(s.replace(m.group(0),"versionCode: '%d'"%new,1))
+          print('versionCode',old,'->',new)
+          PY
+
       - name: Izinkan cleartext HTTP
         run: |
           python3 - <<'PY'
@@ -126,10 +185,12 @@ jobs:
           "$BT/zipalign" -p -f 4 work/unsigned.apk work/aligned.apk
           "$BT/apksigner" sign --ks work/ks.jks --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" --ks-key-alias "$KS_ALIAS" --out work/ReiLM_arm64_patched.apk work/aligned.apk
           "$BT/apksigner" verify --verbose work/ReiLM_arm64_patched.apk | head -n 8
+          "$BT/apksigner" verify --print-certs work/ReiLM_arm64_patched.apk | grep -i 'SHA-256 digest' | head -n 1
 
       - name: Verifikasi hasil
         run: |
-          unzip -l work/ReiLM_arm64_patched.apk | grep -E 'lib/(armeabi|arm64|x86)' | awk '{print $4}' | cut -d/ -f1-2 | sort | uniq -c
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          "$BT/aapt2" dump badging work/ReiLM_arm64_patched.apk | grep -E "^package:|application-label:|application-icon-640|native-code"
           unzip -p work/ReiLM_arm64_patched.apk assets/version/android/version.xml
           ls -lh work/ReiLM_arm64_patched.apk
 

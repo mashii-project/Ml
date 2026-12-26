@@ -1,0 +1,84 @@
+name: Extract APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Tag release yang berisi APK"
+        default: "Apk"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK dari release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work/in
+          gh release download "${{ inputs.release_tag }}" --repo "${{ github.repository }}" --pattern "*.apk" --dir work/in
+          ls -lh work/in
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install tools (apktool, jadx)
+        run: |
+          sudo apt-get update && sudo apt-get install -y unzip apktool
+          curl -sL https://github.com/skylot/jadx/releases/download/v1.5.0/jadx-1.5.0.zip -o jadx.zip
+          unzip -q jadx.zip -d jadx
+          echo "$PWD/jadx/bin" >> $GITHUB_PATH
+
+      - name: Unzip mentah
+        run: |
+          for f in work/in/*.apk; do
+            n=$(basename "$f" .apk)
+            mkdir -p "work/out/$n/raw"
+            unzip -q -o "$f" -d "work/out/$n/raw"
+          done
+
+      - name: Apktool decode (manifest, resource, smali)
+        run: |
+          for f in work/in/*.apk; do
+            n=$(basename "$f" .apk)
+            apktool d -f "$f" -o "work/out/$n/apktool"
+          done
+
+      - name: jadx decompile (Java/Kotlin)
+        run: |
+          for f in work/in/*.apk; do
+            n=$(basename "$f" .apk)
+            jadx -d "work/out/$n/jadx" --show-bad-code "$f" || true
+          done
+
+      - name: Ringkasan analisis
+        run: |
+          for d in work/out/*/; do
+            n=$(basename "$d")
+            r="$d/REPORT.md"
+            {
+              echo "# Laporan $n"
+              echo "## Manifest (package, permission)"
+              grep -E 'package=|uses-permission' "$d/apktool/AndroidManifest.xml" | head -n 80
+              echo "## Library native (ABI)"
+              find "$d/raw/lib" -name "*.so" 2>/dev/null | sed "s|$d/raw/||"
+              echo "## Indikasi engine"
+              find "$d/raw" \( -name "libil2cpp.so" -o -name "global-metadata.dat" -o -name "libunity.so" -o -name "libcocos*.so" -o -name "libUE4.so" \) | sed "s|$d/raw/||"
+              echo "## URL / host kandidat server"
+              grep -rhoE 'https?://[A-Za-z0-9._:/?=&%-]+' "$d/jadx" "$d/apktool" 2>/dev/null | sort -u | head -n 200
+              echo "## Network security config / pinning"
+              grep -rliE 'CertificatePinner|network_security_config|TrustManager' "$d/jadx" "$d/apktool" 2>/dev/null | head -n 40
+            } > "$r"
+          done
+
+      - name: Upload hasil
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-extract
+          path: work/out

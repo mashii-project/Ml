@@ -1,0 +1,137 @@
+name: Build Patched APK (arm64-v8a)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Tag release yang berisi APK asli"
+        default: "Apk"
+        required: true
+      server_ip:
+        description: "IP server lokal"
+        default: "10.20.10.46"
+        required: true
+      http_port:
+        description: "Port HTTP server (aset 5,5 GB di /res/)"
+        default: "35220"
+        required: true
+      old_ip:
+        description: "IP lama di APK"
+        default: "187.52.116.90"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.release_tag }}
+      SERVER_IP: ${{ inputs.server_ip }}
+      HTTP_PORT: ${{ inputs.http_port }}
+      OLD_IP: ${{ inputs.old_ip }}
+    steps:
+      - name: Bersihkan disk
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android/ndk || true
+
+      - name: Unduh APK asli dari release
+        run: |
+          mkdir -p work/in
+          gh release download "$TAG" --repo "${{ github.repository }}" --pattern "*.apk" --dir work/in
+          SRC=$(ls work/in/*.apk | grep -vi 'patched' | head -n 1)
+          echo "SRC=$SRC" >> "$GITHUB_ENV"
+          ls -lh work/in
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Unduh apktool
+        run: curl -sL -o apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.10.0/apktool_2.10.0.jar
+
+      - name: Decode APK
+        run: java -jar apktool.jar d -f -o work/src "$SRC"
+
+      - name: Ganti IP server di aset versi
+        run: |
+          python3 - <<'PY'
+          import os,sys
+          old=os.environ['OLD_IP'];new=os.environ['SERVER_IP'];n=0
+          for f in ('iplist.xml','version.xml'):
+              p='work/src/assets/version/android/'+f
+              s=open(p,encoding='utf-8').read()
+              n+=s.count(old);open(p,'w',encoding='utf-8').write(s.replace(old,new))
+          print('IP diganti:',n)
+          sys.exit(0 if n else 1)
+          PY
+          cat work/src/assets/version/android/iplist.xml work/src/assets/version/android/version.xml
+
+      - name: Ganti URL unduhan aset (SetupConfig)
+        run: |
+          python3 - <<'PY'
+          import os,glob,sys
+          old='https://github.com/ruingl/cdn/releases/download/reilm23-resources-v1/'
+          new='http://%s:%s/res/'%(os.environ['SERVER_IP'],os.environ['HTTP_PORT'])
+          n=0
+          for p in glob.glob('work/src/smali*/**/*.smali',recursive=True):
+              s=open(p,encoding='utf-8',errors='surrogateescape').read()
+              if old in s:
+                  open(p,'w',encoding='utf-8',errors='surrogateescape').write(s.replace(old,new));n+=1;print('patched',p)
+          sys.exit(0 if n else 1)
+          PY
+
+      - name: Izinkan cleartext HTTP
+        run: |
+          python3 - <<'PY'
+          import re
+          p='work/src/AndroidManifest.xml'
+          s=open(p,encoding='utf-8').read()
+          if 'android:usesCleartextTraffic=' in s:
+              s=re.sub(r'android:usesCleartextTraffic="[^"]*"','android:usesCleartextTraffic="true"',s,1)
+          else:
+              s=s.replace('<application','<application android:usesCleartextTraffic="true"',1)
+          open(p,'w',encoding='utf-8').write(s)
+          m=re.search(r'android:networkSecurityConfig="@xml/([^"]+)"',s)
+          if m:
+              open('work/src/res/xml/%s.xml'%m.group(1),'w').write('<?xml version="1.0" encoding="utf-8"?>\n<network-security-config><base-config cleartextTrafficPermitted="true"><trust-anchors><certificates src="system"/></trust-anchors></base-config></network-security-config>\n')
+          PY
+          grep -o 'usesCleartextTraffic="[a-z]*"' work/src/AndroidManifest.xml
+
+      - name: Hanya 64-bit (arm64-v8a)
+        run: |
+          rm -rf work/src/lib/armeabi-v7a work/src/lib/armeabi work/src/lib/x86 work/src/lib/x86_64 work/src/lib/mips
+          test -d work/src/lib/arm64-v8a
+          ls work/src/lib
+
+      - name: Build
+        run: java -jar apktool.jar b -o work/unsigned.apk work/src
+
+      - name: Zipalign dan tanda tangan
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASS }}
+          KS_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > work/ks.jks
+          else
+            KS_PASS=android; KS_ALIAS=ml
+            keytool -genkeypair -keystore work/ks.jks -storepass "$KS_PASS" -keypass "$KS_PASS" -alias "$KS_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Ml Local"
+          fi
+          "$BT/zipalign" -p -f 4 work/unsigned.apk work/aligned.apk
+          "$BT/apksigner" sign --ks work/ks.jks --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" --ks-key-alias "$KS_ALIAS" --out work/ReiLM_arm64_patched.apk work/aligned.apk
+          "$BT/apksigner" verify --verbose work/ReiLM_arm64_patched.apk | head -n 8
+
+      - name: Verifikasi hasil
+        run: |
+          unzip -l work/ReiLM_arm64_patched.apk | grep -E 'lib/(armeabi|arm64|x86)' | awk '{print $4}' | cut -d/ -f1-2 | sort | uniq -c
+          unzip -p work/ReiLM_arm64_patched.apk assets/version/android/version.xml
+          ls -lh work/ReiLM_arm64_patched.apk
+
+      - name: Upload ke release
+        run: gh release upload "$TAG" work/ReiLM_arm64_patched.apk --repo "${{ github.repository }}" --clobber
